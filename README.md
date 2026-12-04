@@ -1,5 +1,8 @@
 # 🎮 Bot de avisos PS5 y Xbox Series X|S a precio oficial
 
+> 💼 Este repositorio también incluye un **bot de Telegram de trabajos de fin de semana** cerca de
+> Alcalá de Henares: mira [README_EMPLEO.md](README_EMPLEO.md).
+
 Te manda una notificación al móvil (Telegram o ntfy) cuando una **PS5**, una **Xbox Series X** o una **Xbox Series S** nueva sale a la venta:
 
 - en una **gran tienda española**: Amazon.es, MediaMarkt, El Corte Inglés, Fnac, PcComponentes, Carrefour, GAME, Alcampo o Microsoft Store (todas envían a España),

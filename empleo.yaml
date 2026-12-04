@@ -1,0 +1,201 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Bot de empleo de fin de semana · configuración
+#  Busca trabajos de sábados y domingos cerca de Alcalá de Henares y avisa por Telegram.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Dónde ────────────────────────────────────────────────────────────────────
+ubicacion:
+  base: "Alcalá de Henares"
+  # Solo avisa de ofertas en municipios de la lista de abajo que estén a esta distancia o menos.
+  # Con 25 entran el Corredor del Henares, Guadalajara y el aeropuerto. Pon 35 para incluir Madrid capital.
+  distancia_max_km: 25
+  # Ofertas sin municipio concreto («Toda la Comunidad de Madrid», «Varias localidades»):
+  # true = avisar (marcadas para que mires dónde es) · false = ignorarlas
+  aceptar_ubicacion_generica: true
+  # Ofertas en teletrabajo / remoto
+  aceptar_teletrabajo: true
+  # Municipios y distancia aproximada en km desde Alcalá. Añade los que quieras.
+  municipios:
+    "Alcalá de Henares": 0
+    "Meco": 8                     # centro logístico de Inditex
+    "Villalbilla": 8
+    "Camarma de Esteruelas": 10
+    "Los Santos de la Humosa": 10
+    "Anchuelo": 10
+    "Torrejón de Ardoz": 11
+    "Torres de la Alameda": 11
+    "Daganzo de Arriba": 13
+    "Azuqueca de Henares": 14
+    "Corpa": 14
+    "Ajalvir": 15
+    "Loeches": 15
+    "Santorcaz": 15
+    "Valdeavero": 15
+    "Fresno de Torote": 16
+    "Villanueva de la Torre": 17
+    "Alovera": 18
+    "Nuevo Baztán": 20
+    "Mejorada del Campo": 20
+    "San Fernando de Henares": 20
+    "Coslada": 22
+    "Velilla de San Antonio": 22
+    "Paracuellos de Jarama": 22
+    "Aeropuerto Madrid-Barajas": 22
+    "Barajas": 22
+    "Cabanillas del Campo": 25
+    "Guadalajara": 25
+    "Arganda del Rey": 25
+    "Algete": 25
+    "Rivas-Vaciamadrid": 28
+    "Alcobendas": 32
+    "San Sebastián de los Reyes": 33
+    "Madrid": 32                  # Madrid capital
+  # Otras formas de escribir algunos sitios (se buscan sin tildes ni mayúsculas)
+  alias:
+    "Aeropuerto Madrid-Barajas": ["aeropuerto de barajas", "aeropuerto barajas", "aeropuerto adolfo suarez", "barajas t4", "aeropuerto madrid", "mad airport"]
+    "Daganzo de Arriba": ["daganzo"]
+    "Rivas-Vaciamadrid": ["rivas"]
+    "San Sebastián de los Reyes": ["sanse"]
+    "Torrejón de Ardoz": ["torrejon"]
+    "San Fernando de Henares": ["san fernando de henares"]
+    "Alcalá de Henares": ["alcala de henares", "alcala henares"]
+
+# ── Cuándo ───────────────────────────────────────────────────────────────────
+horario:
+  # 🟢 = está claro que es solo fin de semana. 🟡 = habla de fines de semana pero no está
+  # claro que sea SOLO fin de semana (p. ej. «disponibilidad fines de semana» sin más datos).
+  # true = avisar también de las 🟡 · false = solo las 🟢
+  avisar_probables: true
+  # Ofertas de viernes a domingo: true = avisar como 🟡 · false = descartarlas
+  aceptar_viernes: true
+
+# ── Qué ofertas descartar ────────────────────────────────────────────────────
+# Si el TÍTULO (o el tipo de contrato) contiene alguna de estas palabras, la oferta se descarta.
+# Se busca la palabra entera sin tildes; un * al final vale para cualquier terminación
+# (enfermer* = enfermero, enfermera, enfermería...).
+excluir:
+  # Piden títulos o carnés que no tienes (quita los que sí tengas)
+  - vigilante*
+  - seguridad privada
+  - tip
+  - enfermer*
+  - due
+  - tcae
+  - gerocultor*
+  - sociosanitari*
+  - fisioterapeut*
+  - medico*
+  - farmaceutic*
+  - conductor*
+  - chofer*
+  - camioner*
+  - carnet c
+  - carne c
+  - vtc
+  - carretiller*              # quítalo si tienes carné de carretillero
+  - socorrista*
+  - peluquer*
+  - esteticista*
+  - electricista*
+  - fontaner*
+  - soldador*
+  - mecanico*
+  - electromecanic*
+  - frigorista*
+  # Puestos de responsabilidad / experiencia larga
+  - jefe*
+  - jefa*
+  - director*
+  - responsable*
+  - encargad*
+  - gerente*
+  - supervisor*
+  - coordinador*
+  - senior
+  - manager
+  # Otros
+  - discapacidad              # ofertas reservadas a personas con certificado de discapacidad
+  - beca
+  - becario*
+  - voluntari*
+
+# ── Tu perfil ────────────────────────────────────────────────────────────────
+# No descarta nada: sirve para ordenar las ofertas y explicarte en el aviso por qué te encajan.
+# peso: cuánto suma cada grupo (★ en el aviso).
+perfil:
+  - etiqueta: "Almacén / logística (tienes experiencia en el almacén de Inditex)"
+    peso: 2
+    palabras: [almacen*, mozo*, moza*, picking, packing, preparador*, preparacion de pedidos, logistic*, reponedor*,
+               inventario*, carga y descarga, paqueteria, operario de almacen, operaria de almacen]
+  - etiqueta: "Alimentación (relacionado con tu carrera de Ciencia y Tecnología de los Alimentos)"
+    peso: 2
+    palabras: [alimentacion, alimentos, alimentari*, supermercado*, hipermercado*, panaderia*, pasteleria*, obrador*,
+               carniceria*, charcuteria*, pescaderia*, fruteria*, degustacion*, control de calidad, calidad alimentaria,
+               seguridad alimentaria, laboratorio*, appcc, gmp, manipulador de alimentos, manipuladora de alimentos,
+               nutricion, dietetica, food, mercadona, carrefour, alcampo, lidl, ahorramas, eroski, aldi]
+  - etiqueta: "Piden inglés (tienes muy buen nivel)"
+    peso: 2
+    palabras: [ingles, english, bilingue, idiomas, turistas, internacional]
+  - etiqueta: "Tienda / moda (ya has trabajado para Inditex)"
+    peso: 1
+    palabras: [zara, inditex, bershka, pull bear, stradivarius, massimo dutti, oysho, lefties, primark, decathlon,
+               dependient*, tienda*, moda, retail, cajer*, vendedor*, vendedora*]
+  - etiqueta: "Pensado para estudiantes"
+    peso: 1
+    palabras: [estudiante*, compatible con estudios, compatibilizar, compaginar, primer empleo, sin experiencia]
+  - etiqueta: "Hostelería / restauración"
+    peso: 1
+    palabras: [camarer*, hosteleria, restaurante*, cocina, ayudante de cocina, barra, cafeteria*, comida rapida,
+               fast food, mcdonald*, burger king, telepizza, kfc, five guys, taco bell, vips, foster]
+  - etiqueta: "Promociones / eventos"
+    peso: 1
+    palabras: [promotor*, promotora*, azafat*, eventos, degustaciones, stand]
+  - etiqueta: "Ocio / educación"
+    peso: 1
+    palabras: [monitor*, clases, profesor*, academia*, canguro*, campamento*, ludoteca*, ocio]
+
+# ── Avisos ───────────────────────────────────────────────────────────────────
+avisos:
+  # Como mucho tantos avisos por revisión (los demás llegan en la siguiente)
+  max_por_ejecucion: 8
+  # Ignora ofertas publicadas hace más de estos días (si la fuente da la fecha)
+  antiguedad_max_dias: 21
+
+# Cada cuántos minutos revisa con --loop
+intervalo_minutos: 60
+
+# Pausa entre dos peticiones a la misma web (por educación con los servidores)
+pausa_entre_peticiones_segundos: 3
+
+# ── Fuentes ──────────────────────────────────────────────────────────────────
+# Las búsquedas de las APIs (Adzuna, InfoJobs, Jooble)
+consultas:
+  - "fin de semana"
+  - "fines de semana"
+  - "sábados y domingos"
+  - "weekend"
+
+fuentes:
+  # Sin claves. Páginas de «fin de semana» por provincia.
+  trabajos:
+    activo: true
+    urls:
+      - https://www.trabajos.com/ofertas-empleo/madrid/fin-de-semana
+      - https://www.trabajos.com/ofertas-empleo/guadalajara/fin-de-semana
+  # Sin claves. Ofertas a tiempo parcial de la ETT Randstad (mucho almacén y promociones).
+  randstad:
+    activo: true
+    paginas: 2
+    urls:
+      - https://www.randstad.es/candidatos/ofertas-empleo/p-madrid/jt-parcial/
+      - https://www.randstad.es/candidatos/ofertas-empleo/p-guadalajara/jt-parcial/
+  # Con clave gratuita (ADZUNA_APP_ID y ADZUNA_APP_KEY). Si no hay claves, se salta.
+  adzuna:
+    activo: true
+  # Con clave gratuita (INFOJOBS_CLIENT_ID y INFOJOBS_CLIENT_SECRET). Si no hay claves, se salta.
+  infojobs:
+    activo: true
+    provincias: [madrid, guadalajara]
+  # Con clave gratuita (JOOBLE_API_KEY). Si no hay clave, se salta.
+  jooble:
+    activo: true

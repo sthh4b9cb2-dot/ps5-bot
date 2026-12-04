@@ -1,0 +1,63 @@
+name: Bot empleo fin de semana
+
+on:
+  schedule:
+    # Cada hora a los :17, de 7:17 a 23:17 (hora peninsular en invierno; en verano, una hora más tarde).
+    # Se evita el minuto :00, que es cuando GitHub está más saturado y retrasa ejecuciones.
+    - cron: "17 6-22 * * *"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Solo enviar un mensaje de prueba a Telegram"
+        type: boolean
+        default: false
+
+concurrency:
+  group: empleo-bot
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EMPLEO_TELEGRAM_TOKEN: ${{ secrets.EMPLEO_TELEGRAM_TOKEN }}
+      EMPLEO_TELEGRAM_CHAT_ID: ${{ secrets.EMPLEO_TELEGRAM_CHAT_ID }}
+      # Opcionales: más fuentes de ofertas (claves gratuitas, ver README_EMPLEO.md)
+      ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+      ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+      INFOJOBS_CLIENT_ID: ${{ secrets.INFOJOBS_CLIENT_ID }}
+      INFOJOBS_CLIENT_SECRET: ${{ secrets.INFOJOBS_CLIENT_SECRET }}
+      JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # empleo_state.json recuerda qué ofertas ya te ha enviado (para no repetir) y tus comandos (/pausa...)
+      - name: Recuperar estado
+        uses: actions/cache/restore@v4
+        with:
+          path: empleo_state.json
+          key: empleo-state-${{ github.run_id }}
+          restore-keys: empleo-state-
+
+      - name: Buscar ofertas
+        if: ${{ !inputs.prueba }}
+        run: python -m empleo_bot
+
+      - name: Mensaje de prueba
+        if: ${{ inputs.prueba }}
+        run: python -m empleo_bot --test-notify
+
+      - name: Guardar estado
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: empleo_state.json
+          key: empleo-state-${{ github.run_id }}-${{ github.run_attempt }}

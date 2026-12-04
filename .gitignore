@@ -4,3 +4,6 @@ data/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Bot de empleo
+empleo_state.json

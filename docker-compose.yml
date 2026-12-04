@@ -6,3 +6,15 @@ services:
     volumes:
       - ./config.yaml:/app/config.yaml:ro   # edita config.yaml sin reconstruir
       - ./data:/data                        # state.json (avisos ya enviados)
+
+  # Bot de empleo de fin de semana (README_EMPLEO.md). Solo este: docker compose up -d --build empleo-bot
+  empleo-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    command: ["python", "-m", "empleo_bot", "--loop"]
+    environment:
+      EMPLEO_BOT_STATE: /data/empleo_state.json
+    volumes:
+      - ./empleo.yaml:/app/empleo.yaml:ro   # edita empleo.yaml sin reconstruir
+      - ./data:/data
