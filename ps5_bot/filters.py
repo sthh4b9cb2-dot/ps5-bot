@@ -19,9 +19,9 @@ def evaluate(o: Offer, cfg: Config) -> Decision:
     if o.retailer is None:
         r.append(f"tienda no incluida ({o.retailer_name or 'desconocida'})")
     if o.model is None:
-        r.append("no es una consola PS5 nueva (accesorio, juego, reacondicionado o importación)")
-    elif o.model not in cfg.modelos:
-        r.append(f"{MODELO_NOMBRE[o.model]} no está en 'modelos'")
+        r.append("no es una consola nueva vigilada (accesorio, juego, reacondicionado o importación)")
+    elif o.model not in cfg.modelos or o.model not in cfg.pvp:
+        r.append(f"{MODELO_NOMBRE.get(o.model, o.model)} no está en 'modelos'")
     if o.price is None:
         r.append("sin precio")
     elif o.model in cfg.pvp:

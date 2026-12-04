@@ -1,21 +1,24 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  Bot de avisos PS5 · configuración
+#  Bot de avisos PS5 y Xbox Series X · configuración
 # ─────────────────────────────────────────────────────────────────────────────
 
-# PVP oficial de Sony en España (subida del 2 de abril de 2026).
-# Si Sony cambia los precios, actualiza estas tres cifras.
+# PVP oficiales en España. Si cambian, actualiza estas cifras.
 pvp:
-  estandar: 649.99   # PS5 con lector de discos
-  digital: 599.99    # PS5 Digital Edition
-  pro: 899.99        # PS5 Pro
+  # PlayStation 5 (subida de Sony del 2 de abril de 2026)
+  estandar: 649.99         # PS5 con lector de discos
+  digital: 599.99          # PS5 Digital Edition
+  pro: 899.99              # PS5 Pro
+  # Xbox Series X (subida de Microsoft del 1 de agosto de 2026)
+  xbox_x: 799.99           # Xbox Series X 1 TB con lector (la edición 2 TB se compara con este precio)
+  xbox_x_digital: 749.99   # Xbox Series X Digital 1 TB (sin lector)
 
 # Qué modelos quieres que te avise (quita los que no te interesen)
-modelos: [estandar, digital, pro]
+modelos: [estandar, digital, pro, xbox_x, xbox_x_digital]
 
 # Avisa si precio <= PVP + margen_euros. Con 0 nunca avisa por encima del PVP.
 margen_euros: 0
 
-# Descarta precios por debajo de este % del PVP (accesorios mal clasificados, errores, timos).
+# Descarta precios por debajo de este % del PVP más bajo (accesorios mal clasificados, errores, timos).
 precio_minimo_ratio: 0.5
 
 # Si no se puede confirmar quién vende (p. ej. un chollo sin "vendido por ..."):
@@ -71,6 +74,11 @@ tiendas:
     vendedores: ["GAME", "GAME Stores Iberia"]
     dominios: ["game.es"]
     chollometro: ["GAME"]
+  microsoft:
+    nombre: Microsoft Store
+    vendedores: ["Microsoft", "Microsoft Store", "Xbox"]
+    dominios: ["xbox.com", "microsoft.com"]
+    chollometro: ["Microsoft Store", "Microsoft", "Xbox", "Xbox Store"]
   alcampo:
     nombre: Alcampo
     vendedores: ["Alcampo"]
@@ -90,7 +98,7 @@ chollometro:
 # Detecta reposiciones aunque nadie las publique. Algunas tiendas bloquean a los
 # servidores con protección anti-bot: el bot lo detecta, no lo intenta saltar y
 # sigue con el resto. Ejecuta `python -m ps5_bot --check` para ver cuáles responden.
-# Puedes añadir o quitar fichas; "modelo" es opcional (estandar | digital | pro).
+# Puedes añadir o quitar fichas; "modelo" es opcional (estandar | digital | pro | xbox_x | xbox_x_digital).
 web:
   activo: true
   intervalo_minutos: 10
@@ -114,5 +122,7 @@ web:
     - { url: "https://www.carrefour.es/consola-playstation-5-pro-v2-2tb/VC4A-31761813/p", modelo: pro }
     # GAME
     - { url: "https://www.game.es/playstation-5-modelo-pro/236300", modelo: pro }
+    # ── Xbox Series X ──
+    - { url: "https://www.game.es/xbox-series-x/182899", modelo: xbox_x }
     # El Corte Inglés: pega aquí la URL de la ficha que quieras vigilar, p. ej.
     # - { url: "https://www.elcorteingles.es/videojuegos/A12345678-consola-ps5-pro/", modelo: pro }

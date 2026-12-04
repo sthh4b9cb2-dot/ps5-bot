@@ -1,18 +1,21 @@
-# 🎮 Bot de avisos PS5 a precio oficial
+# 🎮 Bot de avisos PS5 y Xbox Series X a precio oficial
 
-Te manda una notificación al móvil (Telegram o ntfy) cuando una **PS5 nueva** sale a la venta:
+Te manda una notificación al móvil (Telegram o ntfy) cuando una **PS5** o una **Xbox Series X** nueva sale a la venta:
 
-- en una **gran tienda española**: Amazon.es, MediaMarkt, El Corte Inglés, Fnac, PcComponentes, Carrefour, GAME o Alcampo (todas envían a España),
+- en una **gran tienda española**: Amazon.es, MediaMarkt, El Corte Inglés, Fnac, PcComponentes, Carrefour, GAME, Alcampo o Microsoft Store (todas envían a España),
 - **vendida por la propia tienda**, no por un vendedor externo del marketplace,
 - a **precio oficial (PVP) o por debajo**.
 
-| Modelo | PVP en España (desde el 2-abr-2026) |
+| Modelo | PVP en España |
 |---|---|
-| PS5 con lector | 649,99 € |
+| PS5 con lector | 649,99 € (desde el 2-abr-2026) |
 | PS5 Digital Edition | 599,99 € |
 | PS5 Pro | 899,99 € |
+| Xbox Series X (1 TB, con lector) | 799,99 € (desde el 1-ago-2026) |
+| Xbox Series X Digital (1 TB) | 749,99 € |
 
-Estos precios se cambian en `config.yaml` si Sony los modifica.
+La Xbox Series X 2 TB Galaxy Black se compara con el PVP de la Series X normal: solo avisa si
+cuesta 799,99 € o menos. Estos precios se cambian en `config.yaml` si Sony o Microsoft los modifican.
 
 ---
 
@@ -22,7 +25,7 @@ Estos precios se cambian en `config.yaml` si Sony los modifica.
 Cada chollo indica la tienda y el precio, y casi siempre se publica a los pocos minutos de que
 aparezca la oferta. Esta fuente funciona desde cualquier sitio.
 
-**2. Fichas de producto de las tiendas.** Revisa cada 10 minutos las fichas de PS5 que pongas en
+**2. Fichas de producto de las tiendas.** Revisa cada 10 minutos las fichas de consolas que pongas en
 `config.yaml`. Así detecta reposiciones aunque nadie las publique. En cada ficha comprueba:
 - el **precio** y el **stock** (también las reservas),
 - **quién vende**: en Amazon, que la caja de compra sea de Amazon.es (id de vendedor `A1AT7YVPFBWXBL`);
@@ -39,8 +42,8 @@ aparezca la oferta. Esta fuente funciona desde cualquier sitio.
 Solo te avisa si se cumplen todas estas condiciones:
 
 1. La tienda está en la lista `tiendas` de `config.yaml`.
-2. Es una consola PS5 nueva. Se descartan mandos, juegos, lectores, fundas, PS Portal, VR2,
-   reacondicionados, segunda mano e importaciones (KSA, Nordic, EE. UU.…).
+2. Es una consola nueva de las vigiladas. Se descartan mandos, juegos, lectores, fundas, tarjetas de
+   expansión, PS Portal, VR2, Xbox Series S, reacondicionados, segunda mano e importaciones (KSA, Nordic, EE. UU.…).
 3. El precio es igual o menor que el PVP del modelo. Un pack (consola + juego) cuenta si cuesta
    lo mismo que la consola sola.
 4. Hay stock o se puede reservar.
@@ -94,7 +97,7 @@ cd ps5-bot
 cp .env.example .env          # y rellena TELEGRAM_* y/o NTFY_TOPIC
 pip install -r requirements.txt
 
-python -m ps5_bot --test-notify   # te debe llegar "✅ Bot PS5 funcionando"
+python -m ps5_bot --test-notify   # te debe llegar "✅ Bot de consolas funcionando"
 python -m ps5_bot --check         # qué fuentes responden y qué ha leído de cada una
 python -m ps5_bot --loop          # se queda funcionando
 ```
@@ -128,7 +131,8 @@ repositorios públicos que pasan 60 días sin cambios. Te avisa por email y se r
 ## Personalizar (`config.yaml`)
 
 - **`pvp`**: los precios oficiales. Actualízalos si Sony los cambia.
-- **`modelos`**: deja solo los que te interesen, por ejemplo `[pro]`.
+- **`modelos`**: deja solo los que te interesen, por ejemplo `[pro, xbox_x]`. Los posibles son
+  `estandar`, `digital`, `pro` (PS5), `xbox_x` y `xbox_x_digital`.
 - **`margen_euros`**: pon `10` si aceptas pagar hasta 10 € por encima del PVP.
 - **`vendedor_no_confirmado`**: `avisar` o `ignorar`.
 - **`web.productos`**: añade o quita fichas. Pega la URL de la ficha y, si quieres, el modelo:

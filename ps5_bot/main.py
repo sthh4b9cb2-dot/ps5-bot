@@ -62,7 +62,7 @@ def run_cycle(cfg, state: State, fetcher: Fetcher, notifiers, dry_run: bool = Fa
             state.mark_notified(o.key, o.price, o.title)
             sent += 1
     state.save()
-    log.info("Ciclo terminado: %d ofertas PS5 revisadas, %d avisos", len(offers), sent)
+    log.info("Ciclo terminado: %d consolas revisadas, %d avisos", len(offers), sent)
     return sent
 
 
@@ -82,7 +82,7 @@ def run_check(cfg, fetcher: Fetcher) -> None:
 
     print("\n== Lecturas ==")
     if not offers:
-        print("(ninguna consola PS5 encontrada ahora mismo en las fuentes que responden)")
+        print("(ninguna consola vigilada encontrada ahora mismo en las fuentes que responden)")
     for o in offers:
         d = evaluate(o, cfg)
         print(f"{'🔔 AVISARÍA' if d.ok else '·  descarta'} | {o.retailer_name or '?':<14} | "
@@ -99,7 +99,7 @@ def run_check(cfg, fetcher: Fetcher) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="ps5_bot", description="Avisos de PS5 a PVP vendidas por la propia tienda.")
+    ap = argparse.ArgumentParser(prog="ps5_bot", description="Avisos de PS5 y Xbox Series X a PVP vendidas por la propia tienda.")
     ap.add_argument("--config", default=os.getenv("PS5_BOT_CONFIG", "config.yaml"))
     ap.add_argument("--state", default=os.getenv("PS5_BOT_STATE", "state.json"))
     ap.add_argument("--loop", action="store_true", help="ejecutar sin parar (intervalo de config.yaml)")
@@ -125,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
             if len(missing) == 1:
                 print(f"Tienes Telegram a medias: falta {missing[0]}.")
             return 1
-        ok = send_all(notifiers, "✅ Bot PS5 funcionando",
+        ok = send_all(notifiers, "✅ Bot de consolas funcionando",
                       "Si lees esto, las notificaciones están bien configuradas.", None)
         print("Notificación enviada." if ok else "Fallo al enviar: revisa el log.")
         return 0 if ok else 1

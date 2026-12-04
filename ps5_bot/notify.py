@@ -81,7 +81,7 @@ def notifiers_from_env() -> list[Notifier]:
 
 
 def format_offer(o: Offer, cfg: Config) -> tuple[str, str]:
-    modelo = MODELO_NOMBRE.get(o.model or "", "PS5")
+    modelo = MODELO_NOMBRE.get(o.model or "", "Consola")
     tienda = o.retailer_name or "?"
     title = f"🎮 {modelo} a {format_eur(o.price)} en {tienda}"
     lines = [o.title, ""]

@@ -10,8 +10,9 @@ import yaml
 
 from .textutil import norm_text, tokens_start_with
 
-MODELOS = ("estandar", "digital", "pro")
-MODELO_NOMBRE = {"estandar": "PS5 (con lector)", "digital": "PS5 Digital", "pro": "PS5 Pro"}
+MODELOS = ("estandar", "digital", "pro", "xbox_x", "xbox_x_digital")
+MODELO_NOMBRE = {"estandar": "PS5 (con lector)", "digital": "PS5 Digital", "pro": "PS5 Pro",
+                 "xbox_x": "Xbox Series X", "xbox_x_digital": "Xbox Series X Digital"}
 
 
 @dataclass
@@ -91,14 +92,12 @@ def load_config(path: str | os.PathLike) -> Config:
         raw = yaml.safe_load(fh) or {}
 
     pvp = {k: float(v) for k, v in (raw.get("pvp") or {}).items()}
-    for m in MODELOS:
-        if m not in pvp:
-            raise ValueError(f"config: falta pvp.{m}")
-
-    modelos = [m for m in (raw.get("modelos") or list(MODELOS))]
+    modelos = [m for m in (raw.get("modelos") or list(pvp))]
     for m in modelos:
         if m not in MODELOS:
             raise ValueError(f"config: modelo desconocido '{m}' (usa {', '.join(MODELOS)})")
+        if m not in pvp:
+            raise ValueError(f"config: falta pvp.{m}")
 
     tiendas = {}
     for key, t in (raw.get("tiendas") or {}).items():

@@ -30,53 +30,79 @@ class Offer:
 
 
 # --- Clasificación ----------------------------------------------------------
+# Modelos: estandar | digital | pro (PS5) · xbox_x | xbox_x_digital (Xbox Series X)
 
-_ANCHOR = re.compile(r"\b(consola|videoconsola|console|ps ?5|playstation ?5)\b")
+# Palabras que, si aparecen ANTES de la primera mención a la consola, indican accesorio o juego.
+_ACCESSORY = re.compile(
+    r"\b(mandos?|dualsense|controller|controlador|fundas?|carcasas?|covers?|soportes?|bases?|estacion|cargador(?:es)?"
+    r"|auriculares|cascos|headset|pulse|cables?|hdmi|ventilador(?:es)?|refrigeracion|lector|unidad|discos?|ssd|nvme"
+    r"|tarjeta|juegos?|mochila|maleta|bolsa|protector|pegatinas?|skin|vinilo|volante|camara|alfombrilla"
+    r"|tapas?|placas?|faceplates?|joystick|grips?|adaptador|memoria|gift|card|suscripcion|plus|bateria|expansion)\b"
+)
+# Si aparecen en cualquier parte, se descarta (reacondicionados, importaciones...)
+_ALWAYS_EXCLUDE = re.compile(
+    r"\b(reacondicionad[oa]s?|renovad[oa]s?|refurbished|renewed|seminuev[oa]|segunda mano|usad[oa]s?"
+    r"|caja abierta|open box|exposicion|ksa|nordic|ee ?\.? ?uu|usa|japon|japan|importacion|import)\b"
+)
+_DIGITAL = re.compile(r"\b(digital|all ?- ?digital|sin lector|sin unidad de disco|sin disco)\b")
+
+# PS5
 _PS5 = re.compile(r"\b(ps ?5|playstation ?5)\b")
-_CONSOLE_EXPLICIT = re.compile(
+_PS5_ANCHOR = re.compile(r"\b(consola|videoconsola|console|ps ?5|playstation ?5)\b")
+_PS5_EXCLUDE = re.compile(r"\b(ps ?4|xbox|switch|enhanced|portal|vr ?2|psvr)\b")
+_PS5_EXPLICIT = re.compile(
     r"\b(consola|videoconsola|console)\b"
     r"|\b(ps ?5|playstation ?5)\s+(slim|pro|digital|estandar|standard|edicion|edition|modelo|chassis|chasis)\b"
     r"|\b(ps ?5|playstation ?5)\s+(con|sin)\s+(lector|disco|unidad)\b"
     r"|\bpack\b"
 )
-# Palabras que, si aparecen ANTES de la primera mención a consola/PS5, indican accesorio o juego.
-_ACCESSORY = re.compile(
-    r"\b(mandos?|dualsense|controller|controlador|fundas?|carcasas?|covers?|soportes?|bases?|estacion|cargador(?:es)?"
-    r"|auriculares|cascos|headset|pulse|cables?|hdmi|ventilador(?:es)?|refrigeracion|lector|unidad|discos?|ssd|nvme"
-    r"|tarjeta|juegos?|mochila|maleta|bolsa|protector|pegatinas?|skin|vinilo|volante|camara|alfombrilla"
-    r"|tapas?|placas?|faceplates?|joystick|grips?|adaptador|memoria|gift|card|suscripcion|plus)\b"
-)
-# Si aparecen en cualquier parte, se descarta (reacondicionados, importación, otras plataformas...)
-_ALWAYS_EXCLUDE = re.compile(
-    r"\b(reacondicionad[oa]s?|renovad[oa]s?|refurbished|renewed|seminuev[oa]|segunda mano|usad[oa]s?"
-    r"|caja abierta|open box|exposicion|ps ?4|xbox|switch|enhanced|portal|vr ?2|psvr"
-    r"|ksa|nordic|ee ?\.? ?uu|usa|japon|japan|importacion|import)\b"
-)
-_PRO = re.compile(r"\bpro\b")
-_DIGITAL = re.compile(r"\bdigital\b")
 _STANDARD = re.compile(r"\b(estandar|standard|lector|disco|blu-?ray)\b")
 
+# Xbox Series X
+_XBOX = re.compile(r"\bxbox series x\b")
+_XBOX_ANCHOR = re.compile(r"\b(consola|videoconsola|console|xbox series x)\b")
+_XBOX_EXCLUDE = re.compile(
+    r"\bseries x ?[|/] ?s\b|\bseries s\b|\bxbox one\b|\bps ?[45]\b|playstation|switch"
+    r"|game ?pass|optimizad[oa]|optimized|smart delivery"
+)
+_XBOX_EXPLICIT = re.compile(
+    r"\b(consola|videoconsola|console)\b"
+    r"|\bxbox series x\s+(\d ?tb|digital|all ?- ?digital|edicion|edition|galaxy|negra|blanca|black|white|con|sin)\b"
+    r"|\bpack\b"
+)
 
-def is_ps5_console(title: str, price: float | None = None, min_console_price: float | None = None) -> bool:
-    t = norm_text(title)
-    if not _PS5.search(t) or _ALWAYS_EXCLUDE.search(t):
+
+def _is_console(t: str, family, anchor_re, exclude_re, explicit_re, price, min_console_price) -> bool:
+    if not family.search(t) or _ALWAYS_EXCLUDE.search(t) or exclude_re.search(t):
         return False
-    anchor = _ANCHOR.search(t)
+    anchor = anchor_re.search(t)
     acc = _ACCESSORY.search(t)
     if acc and anchor and acc.start() < anchor.start():
         return False
-    if _CONSOLE_EXPLICIT.search(t):
+    if explicit_re.search(t):
         return True
     # Títulos escuetos tipo "PS5 a 549€": se aceptan solo si el precio es de consola.
     return price is not None and min_console_price is not None and price >= min_console_price and not acc
 
 
+def is_ps5_console(title: str, price: float | None = None, min_console_price: float | None = None) -> bool:
+    return _is_console(norm_text(title), _PS5, _PS5_ANCHOR, _PS5_EXCLUDE, _PS5_EXPLICIT, price, min_console_price)
+
+
+def is_xbox_series_x(title: str, price: float | None = None, min_console_price: float | None = None) -> bool:
+    return _is_console(norm_text(title), _XBOX, _XBOX_ANCHOR, _XBOX_EXCLUDE, _XBOX_EXPLICIT, price, min_console_price)
+
+
 def classify_model(title: str, price: float | None = None, min_console_price: float | None = None,
                    extra_text: str = "") -> str | None:
-    """Devuelve 'estandar' | 'digital' | 'pro' o None si no es una consola PS5 nueva."""
+    """Devuelve el modelo ('estandar', 'digital', 'pro', 'xbox_x', 'xbox_x_digital') o None
+    si no es una consola nueva de las que vigilamos."""
+    t = norm_text(title)
+    if is_xbox_series_x(title, price, min_console_price):
+        # La edición 2 TB Galaxy se compara con el PVP de la Series X normal (más barato = chollo)
+        return "xbox_x_digital" if _DIGITAL.search(t) else "xbox_x"
     if not is_ps5_console(title, price, min_console_price):
         return None
-    t = norm_text(title)
     # Solo cuenta "pro" pegado a PS5/PlayStation 5 o "modelo pro" (evita "mando pro", etc.)
     if re.search(r"\b(ps ?5|playstation ?5)\b[^,+]{0,25}\bpro\b", t) or re.search(r"\bmodelo pro\b", t):
         return "pro"

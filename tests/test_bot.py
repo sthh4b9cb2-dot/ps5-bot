@@ -59,7 +59,18 @@ def test_seller_candidates():
     ("PlayStation 5 Consola de edición digital (SLIM) - Versión KSA", 520.0, None),
     ("PlayStation Portal para PS5", 249.99, None),
     ("PS VR2 PS5", 449.99, None),
-    ("Xbox Series X", 549.0, None),
+    ("Xbox Series X vs PS5: comparativa", 549.0, None),
+    ("PS5 Slim sin lector", 549.0, "digital"),
+    # Xbox Series X
+    ("Consola Xbox Series X 1TB", None, "xbox_x"),
+    ("Xbox Series X", 799.99, "xbox_x"),
+    ("Microsoft Xbox Series X Digital Edition 1TB Blanca", None, "xbox_x_digital"),
+    ("Xbox Series X 2TB Galaxy Black Special Edition", None, "xbox_x"),
+    ("Mando inalámbrico Xbox Series X|S - Carbon Black", 59.99, None),
+    ("Tarjeta de expansión Seagate 1TB para Xbox Series X", 199.0, None),
+    ("Consola Xbox Series S 512GB", 399.0, None),
+    ("Forza Horizon 6 - Xbox Series X", 69.99, None),
+    ("Xbox Series X reacondicionada", 599.0, None),
 ])
 def test_classify_model(title, price, expected):
     assert classify_model(title, price, min_console_price=299.0) == expected
@@ -81,6 +92,17 @@ def test_chollometro_feed(cfg):
     assert not decisions["4"].ok and offers["4"].seller_status == TERCERO          # marketplace Carrefour
     assert not decisions["6"].ok and "tienda no incluida" in decisions["6"].reasons[0]  # Wallapop
     assert decisions["7"].ok and offers["7"].seller_status == DESCONOCIDO          # avisa con ⚠️
+
+
+def test_xbox_offer(cfg):
+    o = Offer("chollometro", "k", "Consola Xbox Series X 1TB", "u", 799.99, "game", "GAME", True, "GAME", TIENDA,
+              classify_model("Consola Xbox Series X 1TB"))
+    assert o.model == "xbox_x" and evaluate(o, cfg).ok
+    o.price = 849.0
+    assert not evaluate(o, cfg).ok
+    title, _ = format_offer(Offer("web", "k", "t", "u", 749.99, "microsoft", "Microsoft Store", True,
+                                  "Microsoft", TIENDA, "xbox_x_digital"), cfg)
+    assert title == "🎮 Xbox Series X Digital a 749,99 € en Microsoft Store"
 
 
 def test_vendedor_no_confirmado_ignorar(cfg):
