@@ -118,7 +118,7 @@ docker compose logs -f
 ### Opción 2 — GitHub Actions (gratis, sin tener nada encendido)
 1. Crea un repositorio en GitHub y sube esta carpeta.
    - **Público**: los minutos son ilimitados. Tus claves no se ven, porque van en *Secrets*.
-   - **Privado**: tienes 2.000 minutos gratis al mes. Cambia el `cron` del workflow a `*/30 * * * *`.
+   - **Privado**: tienes 2.000 minutos gratis al mes. Cambia el `cron` del workflow a `3-59/30 * * * *`.
 2. Ve a *Settings → Secrets and variables → Actions → New repository secret* y añade
    `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`, y/o `NTFY_TOPIC`.
 3. En la pestaña *Actions*, abre «Bot PS5» y pulsa **Run workflow** para probarlo.

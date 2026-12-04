@@ -2,9 +2,10 @@ name: Bot PS5
 
 on:
   schedule:
-    # Cada 10 minutos (GitHub puede retrasar algunas ejecuciones unos minutos).
-    # En un repositorio PRIVADO usa "*/30 * * * *" para no pasarte de los minutos gratis.
-    - cron: "*/10 * * * *"
+    # Cada 10 minutos, en los minutos :03, :13, :23... (fuera de los minutos "redondos",
+    # que es cuando GitHub está más saturado y retrasa o salta ejecuciones).
+    # En un repositorio PRIVADO usa "3-59/30 * * * *" para no pasarte de los minutos gratis.
+    - cron: "3-59/10 * * * *"
   workflow_dispatch:
     inputs:
       prueba:
