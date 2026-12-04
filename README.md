@@ -1,8 +1,5 @@
 # 🎮 Bot de avisos PS5 y Xbox Series X|S a precio oficial
 
-> En la carpeta [`ebay_chollos/`](ebay_chollos/README.md) hay otro bot, independiente de este: avisa por
-> Telegram de chollos en eBay España (electrónica usada y cartas selladas) para revenderlos.
-
 Te manda una notificación al móvil (Telegram o ntfy) cuando una **PS5**, una **Xbox Series X** o una **Xbox Series S** nueva sale a la venta:
 
 - en una **gran tienda española**: Amazon.es, MediaMarkt, El Corte Inglés, Fnac, PcComponentes, Carrefour, GAME, Alcampo o Microsoft Store (todas envían a España),
