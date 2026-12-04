@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 
 from ..config import Config
 from ..fetch import Fetcher
-from ..models import DESCONOCIDO, TERCERO, TIENDA, Offer, classify_model
+from ..models import DESCONOCIDO, TERCERO, TIENDA, Offer, classify_model, is_refurbished
 from ..textutil import THIRD_PARTY_RE, parse_price, seller_candidates
 
 log = logging.getLogger(__name__)
@@ -87,6 +87,7 @@ def parse_feed(xml_text: str, cfg: Config, now: float | None = None) -> list[Off
             seller_status=status,
             model=model,
             preorder=bool(re.search(r"(?i)\breserva", title)),
+            condition="reacondicionado" if is_refurbished(title) else "nuevo",
         )
         offers.append(offer)
     return offers

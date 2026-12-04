@@ -83,10 +83,13 @@ def notifiers_from_env() -> list[Notifier]:
 def format_offer(o: Offer, cfg: Config) -> tuple[str, str]:
     modelo = MODELO_NOMBRE.get(o.model or "", "Consola")
     tienda = o.retailer_name or "?"
-    title = f"🎮 {modelo} a {format_eur(o.price)} en {tienda}"
+    reac = o.condition == "reacondicionado"
+    title = f"{'♻️' if reac else '🎮'} {modelo}{' REACONDICIONADA' if reac else ''} a {format_eur(o.price)} en {tienda}"
     lines = [o.title, ""]
     pvp = cfg.pvp.get(o.model or "")
-    lines.append(f"💶 Precio: {format_eur(o.price)} (PVP {format_eur(pvp)})")
+    lines.append(f"💶 Precio: {format_eur(o.price)} (PVP {'de la nueva ' if reac else ''}{format_eur(pvp)})")
+    if reac:
+        lines.append("♻️ Reacondicionada: no es nueva, revisa grado y garantía")
     if o.seller_status == TIENDA:
         lines.append(f"🏪 Vendido por: {o.seller or tienda} ✅")
     elif o.seller_status == DESCONOCIDO:

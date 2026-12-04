@@ -46,8 +46,10 @@ Solo te avisa si se cumplen todas estas condiciones:
 
 1. La tienda está en la lista `tiendas` de `config.yaml`.
 2. Es una consola nueva de las vigiladas. Se descartan mandos, juegos, lectores, fundas, tarjetas de
-   expansión, PS Portal, VR2, reacondicionados, segunda mano e importaciones (KSA, Nordic, EE. UU.…).
-3. El precio es igual o menor que el PVP del modelo. Un pack (consola + juego) cuenta si cuesta
+   expansión, PS Portal, VR2, segunda mano e importaciones (KSA, Nordic, EE. UU.…).
+3. El precio es igual o menor que el PVP del modelo. Las **reacondicionadas** también avisan (con ♻️)
+   si cuestan como mucho el PVP de la nueva; ajústalo en `reacondicionados.precio_max_ratio`.
+   Un pack (consola + juego) cuenta si cuesta
    lo mismo que la consola sola.
 4. Hay stock o se puede reservar.
 5. El vendedor es la propia tienda. Si la vende un tercero, la oferta se descarta siempre.
@@ -139,6 +141,8 @@ repositorios públicos que pasan 60 días sin cambios. Te avisa por email y se r
   `xbox_s_1tb` (Series S).
 - **`margen_euros`**: pon `10` si aceptas pagar hasta 10 € por encima del PVP.
 - **`vendedor_no_confirmado`**: `avisar` o `ignorar`.
+- **`reacondicionados`**: `activo: false` para no recibirlas; `precio_max_ratio: 0.8` para que solo
+  te avise si la reacondicionada es al menos un 20 % más barata que la nueva.
 - **`web.productos`**: añade o quita fichas. Pega la URL de la ficha y, si quieres, el modelo:
   ```yaml
   - { url: "https://www.elcorteingles.es/videojuegos/A12345678-.../", modelo: pro }

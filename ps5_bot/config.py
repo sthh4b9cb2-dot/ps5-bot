@@ -57,6 +57,9 @@ class Config:
     web_pausa_segundos: float
     productos: list[Producto]
     user_agent: str
+    reac_activo: bool = True
+    reac_max_ratio: float = 1.0
+    reac_min_ratio: float = 0.3
     path: Path | None = None
     extra: dict = field(default_factory=dict)
 
@@ -145,6 +148,9 @@ def load_config(path: str | os.PathLike) -> Config:
         web_pausa_segundos=float(web.get("pausa_entre_peticiones_segundos", 4)),
         productos=productos,
         user_agent=raw.get("user_agent") or DEFAULT_UA,
+        reac_activo=bool((raw.get("reacondicionados") or {}).get("activo", False)),
+        reac_max_ratio=float((raw.get("reacondicionados") or {}).get("precio_max_ratio", 1.0)),
+        reac_min_ratio=float((raw.get("reacondicionados") or {}).get("precio_minimo_ratio", 0.3)),
         path=path,
         extra=raw,
     )

@@ -24,6 +24,16 @@ margen_euros: 0
 # Descarta precios por debajo de este % del PVP más bajo (accesorios mal clasificados, errores, timos).
 precio_minimo_ratio: 0.5
 
+# Consolas reacondicionadas (también deben venderlas la propia tienda).
+#   precio_max_ratio: avisa si cuesta como máximo este % del PVP de la nueva
+#                     (1.0 = hasta el PVP; 0.8 = solo si es al menos un 20 % más barata)
+#   precio_minimo_ratio: descarta precios por debajo de este % del PVP (errores, timos)
+# Las de segunda mano / usadas siguen descartándose.
+reacondicionados:
+  activo: true
+  precio_max_ratio: 1.0
+  precio_minimo_ratio: 0.3
+
 # Si no se puede confirmar quién vende (p. ej. un chollo sin "vendido por ..."):
 #   avisar  -> te avisa marcándolo con ⚠️ para que lo compruebes   (recomendado)
 #   ignorar -> solo avisa cuando está confirmado que vende la tienda

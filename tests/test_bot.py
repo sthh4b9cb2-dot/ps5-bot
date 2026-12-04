@@ -55,7 +55,8 @@ def test_seller_candidates():
     ("Lector de discos para PS5 Digital", 119.99, None),
     ("EA Sports FC 26 PS5", 69.99, None),
     ("Ghost of Yotei - PS5 Pro Enhanced", 79.99, None),
-    ("PS5 Slim Digital (Reacondicionado)", 499.0, None),
+    ("PS5 Slim Digital (Reacondicionado)", 499.0, "digital"),     # se marca aparte como reacondicionada
+    ("PS5 Slim Digital segunda mano", 399.0, None),
     ("PlayStation 5 Consola de edición digital (SLIM) - Versión KSA", 520.0, None),
     ("PlayStation Portal para PS5", 249.99, None),
     ("PS VR2 PS5", 449.99, None),
@@ -73,9 +74,9 @@ def test_seller_candidates():
     ("Xbox Series S", 499.99, "xbox_s"),
     ("Funda para Xbox Series S", 19.99, None),
     ("Tarjeta de expansión Seagate 512GB Xbox Series S", 99.0, None),
-    ("Xbox Series S reacondicionada", 279.0, None),
+    ("Xbox Series S reacondicionada", 279.0, "xbox_s"),
     ("Forza Horizon 6 - Xbox Series X", 69.99, None),
-    ("Xbox Series X reacondicionada", 599.0, None),
+    ("Xbox Series X reacondicionada", 599.0, "xbox_x"),
 ])
 def test_classify_model(title, price, expected):
     assert classify_model(title, price, min_console_price=299.0) == expected
@@ -86,8 +87,8 @@ def test_classify_model(title, price, expected):
 def test_chollometro_feed(cfg):
     now = datetime.fromisoformat("2026-12-04T11:00:00+01:00").timestamp()
     offers = {o.key.rsplit("-", 1)[-1]: o for o in parse_feed((FIX / "chollometro_ps5.xml").read_text(), cfg, now=now)}
-    # el mando (5), el reacondicionado (8) y el chollo antiguo (9) ni se registran
-    assert set(offers) == {"1", "2", "3", "4", "6", "7"}
+    # el mando (5) y el chollo antiguo (9) ni se registran
+    assert set(offers) == {"1", "2", "3", "4", "6", "7", "8"}
 
     decisions = {k: evaluate(o, cfg) for k, o in offers.items()}
     assert decisions["1"].ok and offers["1"].seller_status == TIENDA and offers["1"].model == "digital"
@@ -97,6 +98,7 @@ def test_chollometro_feed(cfg):
     assert not decisions["4"].ok and offers["4"].seller_status == TERCERO          # marketplace Carrefour
     assert not decisions["6"].ok and "tienda no incluida" in decisions["6"].reasons[0]  # Wallapop
     assert decisions["7"].ok and offers["7"].seller_status == DESCONOCIDO          # avisa con ⚠️
+    assert offers["8"].condition == "reacondicionado" and decisions["8"].ok        # reacondicionada a 499 €
 
 
 def test_xbox_offer(cfg):
@@ -108,6 +110,33 @@ def test_xbox_offer(cfg):
     title, _ = format_offer(Offer("web", "k", "t", "u", 749.99, "microsoft", "Microsoft Store", True,
                                   "Microsoft", TIENDA, "xbox_x_digital"), cfg)
     assert title == "🎮 Xbox Series X Digital a 749,99 € en Microsoft Store"
+
+
+def test_reacondicionadas(cfg):
+    from ps5_bot.models import is_refurbished
+    assert is_refurbished("REACONDICIONADO Seminuevo Muy bueno Consola Sony PS5")
+    assert is_refurbished("Xbox Series S (Renewed)") and not is_refurbished("Consola PS5 Pro")
+
+    def reac(price, seller_status=TIENDA):
+        return Offer("chollometro", "k", "PS5 Digital reacondicionada", "u", price, "mediamarkt", "MediaMarkt",
+                     True, "MediaMarkt", seller_status, "digital", condition="reacondicionado")
+    assert evaluate(reac(349.0), cfg).ok
+    assert not evaluate(reac(649.0), cfg).ok                    # más cara que la nueva
+    assert not evaluate(reac(120.0), cfg).ok                    # sospechosamente barata
+    assert not evaluate(reac(349.0, TERCERO), cfg).ok           # vendedor externo
+    title, body = format_offer(reac(349.0), cfg)
+    assert title == "♻️ PS5 Digital REACONDICIONADA a 349,00 € en MediaMarkt" and "no es nueva" in body
+
+    cfg2 = load_config(ROOT / "config.yaml")
+    cfg2.reac_activo = False
+    assert not evaluate(reac(349.0), cfg2).ok
+    cfg2.reac_activo, cfg2.reac_max_ratio = True, 0.5          # solo si cuesta <= 50 % del PVP
+    assert not evaluate(reac(349.0), cfg2).ok and evaluate(reac(280.0), cfg2).ok
+
+    url = "https://www.mediamarkt.es/es/product/_reacondicionado-consola-1617655.html"
+    page = _jsonld_page("REACONDICIONADO Consola Sony PS5 Slim Digital", 399, "InStock", "MediaMarkt")
+    o = parse_product_page(page, url, cfg, cfg.retailer_for_url(url))
+    assert o.condition == "reacondicionado" and o.model == "digital" and evaluate(o, cfg).ok
 
 
 def test_vendedor_no_confirmado_ignorar(cfg):

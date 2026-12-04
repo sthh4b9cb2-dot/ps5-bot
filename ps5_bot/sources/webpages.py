@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 
 from ..config import Config, Producto, Retailer
 from ..fetch import Fetcher, FetchResult
-from ..models import DESCONOCIDO, TERCERO, TIENDA, Offer, classify_model
+from ..models import DESCONOCIDO, TERCERO, TIENDA, Offer, classify_model, is_refurbished
 from ..textutil import THIRD_PARTY_RE, norm_text, parse_price, seller_candidates
 
 log = logging.getLogger(__name__)
@@ -101,7 +101,8 @@ def parse_jsonld_product(soup: BeautifulSoup) -> dict | None:
                                 or (o.get("priceSpecification") or {}).get("price"))
             avail, pre = _availability(o.get("availability"))
             cand = {"title": node.get("name"), "price": price, "available": avail,
-                    "preorder": pre, "seller": _seller_name(o)}
+                    "preorder": pre, "seller": _seller_name(o),
+                    "condition": norm_text(str(o.get("itemCondition") or "")).rsplit("/", 1)[-1]}
             # preferimos ofertas con precio y en stock
             score = (price is not None) + (avail is True) * 2
             if best is None or score > best[0]:
@@ -211,6 +212,15 @@ def parse_amazon(soup: BeautifulSoup, html: str, retailer: Retailer | None) -> d
             "seller": seller, "seller_status": status}
 
 
+def _condition(data: dict) -> str:
+    cond = (data.get("condition") or "").replace(" ", "")
+    if "used" in cond or "damaged" in cond:
+        return "usado"
+    if "refurbished" in cond or is_refurbished(data.get("title")):
+        return "reacondicionado"
+    return "nuevo"
+
+
 # --- Entrada -------------------------------------------------------------------------
 
 def parse_product_page(html: str, url: str, cfg: Config, retailer: Retailer | None,
@@ -250,6 +260,7 @@ def parse_product_page(html: str, url: str, cfg: Config, retailer: Retailer | No
         seller_status=status,
         model=model,
         preorder=bool(data.get("preorder")),
+        condition=_condition(data),
     )
 
 

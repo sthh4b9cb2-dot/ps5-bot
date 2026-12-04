@@ -26,10 +26,18 @@ def evaluate(o: Offer, cfg: Config) -> Decision:
         r.append("sin precio")
     elif o.model in cfg.pvp:
         pvp = cfg.pvp[o.model]
-        if o.price > pvp + cfg.margen_euros + 1e-9:
-            r.append(f"precio {format_eur(o.price)} por encima del PVP {format_eur(pvp)}")
-        elif o.price < pvp * cfg.precio_minimo_ratio:
+        if o.condition == "reacondicionado":
+            tope, suelo = pvp * cfg.reac_max_ratio, pvp * cfg.reac_min_ratio
+        else:
+            tope, suelo = pvp + cfg.margen_euros, pvp * cfg.precio_minimo_ratio
+        if o.price > tope + 1e-9:
+            r.append(f"precio {format_eur(o.price)} por encima del máximo {format_eur(tope)} (PVP {format_eur(pvp)})")
+        elif o.price < suelo:
             r.append(f"precio {format_eur(o.price)} sospechosamente bajo")
+    if o.condition == "usado":
+        r.append("es de segunda mano")
+    elif o.condition == "reacondicionado" and not cfg.reac_activo:
+        r.append("es reacondicionada (desactivado en config)")
     if o.available is False:
         r.append("sin stock")
     elif o.available is None and o.source == "web":

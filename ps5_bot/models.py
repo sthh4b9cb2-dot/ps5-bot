@@ -26,6 +26,7 @@ class Offer:
     seller_status: str = DESCONOCIDO
     model: str | None = None
     preorder: bool = False
+    condition: str = "nuevo"    # "nuevo" | "reacondicionado" | "usado"
     notes: list[str] = field(default_factory=list)
 
 
@@ -39,11 +40,19 @@ _ACCESSORY = re.compile(
     r"|tarjeta|juegos?|mochila|maleta|bolsa|protector|pegatinas?|skin|vinilo|volante|camara|alfombrilla"
     r"|tapas?|placas?|faceplates?|joystick|grips?|adaptador|memoria|gift|card|suscripcion|plus|bateria|expansion)\b"
 )
-# Si aparecen en cualquier parte, se descarta (reacondicionados, importaciones...)
+# Si aparecen en cualquier parte, se descarta (segunda mano, importaciones...)
 _ALWAYS_EXCLUDE = re.compile(
-    r"\b(reacondicionad[oa]s?|renovad[oa]s?|refurbished|renewed|seminuev[oa]|segunda mano|usad[oa]s?"
-    r"|caja abierta|open box|exposicion|ksa|nordic|ee ?\.? ?uu|usa|japon|japan|importacion|import)\b"
+    r"\b(segunda mano|usad[oa]s?|caja abierta|open box|exposicion|ksa|nordic|ee ?\.? ?uu|usa|japon|japan"
+    r"|importacion|import)\b"
 )
+# Reacondicionadas: se aceptan como modelo, pero se marcan (y se filtran según config)
+_REFURB = re.compile(r"\b(reacondicionad[oa]s?|renovad[oa]s?|refurbished|renewed|seminuev[oa]s?)\b")
+
+
+def is_refurbished(text: str | None) -> bool:
+    return bool(_REFURB.search(norm_text(text)))
+
+
 _DIGITAL = re.compile(r"\b(digital|all ?- ?digital|sin lector|sin unidad de disco|sin disco)\b")
 
 # PS5
@@ -94,8 +103,11 @@ def _is_console(t: str, family, anchor_re, exclude_re, explicit_re, price, min_c
         return False
     if explicit_re.search(t):
         return True
-    # Títulos escuetos tipo "PS5 a 549€": se aceptan solo si el precio es de consola.
-    return price is not None and min_console_price is not None and price >= min_console_price and not acc
+    # Títulos escuetos tipo "PS5 a 549€": se aceptan solo si el precio es de consola
+    # (más bajo si es reacondicionada).
+    if price is None or min_console_price is None or acc:
+        return False
+    return price >= (min_console_price * 0.6 if _REFURB.search(t) else min_console_price)
 
 
 def is_ps5_console(title: str, price: float | None = None, min_console_price: float | None = None) -> bool:
