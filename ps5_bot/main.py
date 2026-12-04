@@ -120,7 +120,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.test_notify:
         if not notifiers:
+            missing = [k for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID") if not os.getenv(k)]
             print("No hay notificaciones configuradas: define TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID y/o NTFY_TOPIC.")
+            if len(missing) == 1:
+                print(f"Tienes Telegram a medias: falta {missing[0]}.")
             return 1
         ok = send_all(notifiers, "✅ Bot PS5 funcionando",
                       "Si lees esto, las notificaciones están bien configuradas.", None)

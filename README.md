@@ -115,6 +115,9 @@ docker compose logs -f
    `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`, y/o `NTFY_TOPIC`.
 3. En la pestaña *Actions*, abre «Bot PS5» y pulsa **Run workflow** para probarlo.
    A partir de ahí se ejecuta solo cada 10 minutos.
+4. Para comprobar que los avisos llegan, vuelve a pulsar **Run workflow**, marca
+   **«Solo enviar una notificación de prueba»** y lánzalo. Si falta alguna clave, la ejecución sale
+   en rojo y el registro dice cuál falta.
 
 Desde GitHub Actions, la fuente que funciona de forma fiable es **Chollometro**. Las tiendas suelen
 bloquear a los servidores de GitHub. Además, GitHub desactiva las tareas programadas de los

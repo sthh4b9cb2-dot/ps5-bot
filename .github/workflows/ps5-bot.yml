@@ -5,7 +5,12 @@ on:
     # Cada 10 minutos (GitHub puede retrasar algunas ejecuciones unos minutos).
     # En un repositorio PRIVADO usa "*/30 * * * *" para no pasarte de los minutos gratis.
     - cron: "*/10 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Solo enviar una notificación de prueba"
+        type: boolean
+        default: false
 
 concurrency:
   group: ps5-bot
@@ -34,7 +39,18 @@ jobs:
           restore-keys: ps5-state-
 
       - name: Buscar ofertas
+        if: ${{ !inputs.prueba }}
         run: python -m ps5_bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+
+      - name: Notificación de prueba
+        if: ${{ inputs.prueba }}
+        run: python -m ps5_bot --test-notify
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
