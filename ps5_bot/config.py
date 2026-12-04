@@ -10,9 +10,10 @@ import yaml
 
 from .textutil import norm_text, tokens_start_with
 
-MODELOS = ("estandar", "digital", "pro", "xbox_x", "xbox_x_digital")
+MODELOS = ("estandar", "digital", "pro", "xbox_x", "xbox_x_digital", "xbox_s", "xbox_s_1tb")
 MODELO_NOMBRE = {"estandar": "PS5 (con lector)", "digital": "PS5 Digital", "pro": "PS5 Pro",
-                 "xbox_x": "Xbox Series X", "xbox_x_digital": "Xbox Series X Digital"}
+                 "xbox_x": "Xbox Series X", "xbox_x_digital": "Xbox Series X Digital",
+                 "xbox_s": "Xbox Series S 512 GB", "xbox_s_1tb": "Xbox Series S 1 TB"}
 
 
 @dataclass

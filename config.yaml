@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  Bot de avisos PS5 y Xbox Series X · configuración
+#  Bot de avisos PS5 y Xbox Series X|S · configuración
 # ─────────────────────────────────────────────────────────────────────────────
 
 # PVP oficiales en España. Si cambian, actualiza estas cifras.
@@ -11,9 +11,12 @@ pvp:
   # Xbox Series X (subida de Microsoft del 1 de agosto de 2026)
   xbox_x: 799.99           # Xbox Series X 1 TB con lector (la edición 2 TB se compara con este precio)
   xbox_x_digital: 749.99   # Xbox Series X Digital 1 TB (sin lector)
+  # Xbox Series S (misma subida del 1 de agosto de 2026)
+  xbox_s: 499.99           # Xbox Series S 512 GB (si no se indica capacidad, se usa este precio)
+  xbox_s_1tb: 599.99       # Xbox Series S 1 TB
 
 # Qué modelos quieres que te avise (quita los que no te interesen)
-modelos: [estandar, digital, pro, xbox_x, xbox_x_digital]
+modelos: [estandar, digital, pro, xbox_x, xbox_x_digital, xbox_s, xbox_s_1tb]
 
 # Avisa si precio <= PVP + margen_euros. Con 0 nunca avisa por encima del PVP.
 margen_euros: 0
@@ -98,7 +101,7 @@ chollometro:
 # Detecta reposiciones aunque nadie las publique. Algunas tiendas bloquean a los
 # servidores con protección anti-bot: el bot lo detecta, no lo intenta saltar y
 # sigue con el resto. Ejecuta `python -m ps5_bot --check` para ver cuáles responden.
-# Puedes añadir o quitar fichas; "modelo" es opcional (estandar | digital | pro | xbox_x | xbox_x_digital).
+# Puedes añadir o quitar fichas; "modelo" es opcional (estandar | digital | pro | xbox_x | xbox_x_digital | xbox_s | xbox_s_1tb).
 web:
   activo: true
   intervalo_minutos: 10

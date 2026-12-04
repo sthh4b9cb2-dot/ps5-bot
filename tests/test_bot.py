@@ -68,7 +68,12 @@ def test_seller_candidates():
     ("Xbox Series X 2TB Galaxy Black Special Edition", None, "xbox_x"),
     ("Mando inalámbrico Xbox Series X|S - Carbon Black", 59.99, None),
     ("Tarjeta de expansión Seagate 1TB para Xbox Series X", 199.0, None),
-    ("Consola Xbox Series S 512GB", 399.0, None),
+    ("Consola Xbox Series S 512GB", 399.0, "xbox_s"),
+    ("Microsoft Xbox Series S 1TB Carbon Black", None, "xbox_s_1tb"),
+    ("Xbox Series S", 499.99, "xbox_s"),
+    ("Funda para Xbox Series S", 19.99, None),
+    ("Tarjeta de expansión Seagate 512GB Xbox Series S", 99.0, None),
+    ("Xbox Series S reacondicionada", 279.0, None),
     ("Forza Horizon 6 - Xbox Series X", 69.99, None),
     ("Xbox Series X reacondicionada", 599.0, None),
 ])

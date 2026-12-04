@@ -1,6 +1,6 @@
-# 🎮 Bot de avisos PS5 y Xbox Series X a precio oficial
+# 🎮 Bot de avisos PS5 y Xbox Series X|S a precio oficial
 
-Te manda una notificación al móvil (Telegram o ntfy) cuando una **PS5** o una **Xbox Series X** nueva sale a la venta:
+Te manda una notificación al móvil (Telegram o ntfy) cuando una **PS5**, una **Xbox Series X** o una **Xbox Series S** nueva sale a la venta:
 
 - en una **gran tienda española**: Amazon.es, MediaMarkt, El Corte Inglés, Fnac, PcComponentes, Carrefour, GAME, Alcampo o Microsoft Store (todas envían a España),
 - **vendida por la propia tienda**, no por un vendedor externo del marketplace,
@@ -13,9 +13,12 @@ Te manda una notificación al móvil (Telegram o ntfy) cuando una **PS5** o una 
 | PS5 Pro | 899,99 € |
 | Xbox Series X (1 TB, con lector) | 799,99 € (desde el 1-ago-2026) |
 | Xbox Series X Digital (1 TB) | 749,99 € |
+| Xbox Series S 512 GB | 499,99 € (desde el 1-ago-2026) |
+| Xbox Series S 1 TB | 599,99 € |
 
 La Xbox Series X 2 TB Galaxy Black se compara con el PVP de la Series X normal: solo avisa si
-cuesta 799,99 € o menos. Estos precios se cambian en `config.yaml` si Sony o Microsoft los modifican.
+cuesta 799,99 € o menos. Si un anuncio de Series S no indica la capacidad, se compara con el PVP de
+la de 512 GB. Estos precios se cambian en `config.yaml` si Sony o Microsoft los modifican.
 
 ---
 
@@ -43,7 +46,7 @@ Solo te avisa si se cumplen todas estas condiciones:
 
 1. La tienda está en la lista `tiendas` de `config.yaml`.
 2. Es una consola nueva de las vigiladas. Se descartan mandos, juegos, lectores, fundas, tarjetas de
-   expansión, PS Portal, VR2, Xbox Series S, reacondicionados, segunda mano e importaciones (KSA, Nordic, EE. UU.…).
+   expansión, PS Portal, VR2, reacondicionados, segunda mano e importaciones (KSA, Nordic, EE. UU.…).
 3. El precio es igual o menor que el PVP del modelo. Un pack (consola + juego) cuenta si cuesta
    lo mismo que la consola sola.
 4. Hay stock o se puede reservar.
@@ -132,7 +135,8 @@ repositorios públicos que pasan 60 días sin cambios. Te avisa por email y se r
 
 - **`pvp`**: los precios oficiales. Actualízalos si Sony los cambia.
 - **`modelos`**: deja solo los que te interesen, por ejemplo `[pro, xbox_x]`. Los posibles son
-  `estandar`, `digital`, `pro` (PS5), `xbox_x` y `xbox_x_digital`.
+  `estandar`, `digital`, `pro` (PS5), `xbox_x`, `xbox_x_digital` (Series X), `xbox_s` y
+  `xbox_s_1tb` (Series S).
 - **`margen_euros`**: pon `10` si aceptas pagar hasta 10 € por encima del PVP.
 - **`vendedor_no_confirmado`**: `avisar` o `ignorar`.
 - **`web.productos`**: añade o quita fichas. Pega la URL de la ficha y, si quieres, el modelo:

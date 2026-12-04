@@ -30,7 +30,7 @@ class Offer:
 
 
 # --- Clasificación ----------------------------------------------------------
-# Modelos: estandar | digital | pro (PS5) · xbox_x | xbox_x_digital (Xbox Series X)
+# Modelos: estandar | digital | pro (PS5) · xbox_x | xbox_x_digital (Series X) · xbox_s | xbox_s_1tb (Series S)
 
 # Palabras que, si aparecen ANTES de la primera mención a la consola, indican accesorio o juego.
 _ACCESSORY = re.compile(
@@ -71,6 +71,19 @@ _XBOX_EXPLICIT = re.compile(
     r"|\bpack\b"
 )
 
+# Xbox Series S
+_XBOXS = re.compile(r"\bxbox series s\b")
+_XBOXS_ANCHOR = re.compile(r"\b(consola|videoconsola|console|xbox series s)\b")
+_XBOXS_EXCLUDE = re.compile(
+    r"\bseries x\b|\bseries [sx] ?[|/] ?[sx]\b|\bxbox one\b|\bps ?[45]\b|playstation|switch"
+    r"|game ?pass|optimizad[oa]|optimized|smart delivery"
+)
+_XBOXS_EXPLICIT = re.compile(
+    r"\b(consola|videoconsola|console)\b"
+    r"|\bxbox series s\s+(\d+ ?(gb|tb)|digital|edicion|edition|negra|blanca|black|white|robot|carbon|con|sin)\b"
+    r"|\bpack\b"
+)
+
 
 def _is_console(t: str, family, anchor_re, exclude_re, explicit_re, price, min_console_price) -> bool:
     if not family.search(t) or _ALWAYS_EXCLUDE.search(t) or exclude_re.search(t):
@@ -93,11 +106,18 @@ def is_xbox_series_x(title: str, price: float | None = None, min_console_price: 
     return _is_console(norm_text(title), _XBOX, _XBOX_ANCHOR, _XBOX_EXCLUDE, _XBOX_EXPLICIT, price, min_console_price)
 
 
+def is_xbox_series_s(title: str, price: float | None = None, min_console_price: float | None = None) -> bool:
+    return _is_console(norm_text(title), _XBOXS, _XBOXS_ANCHOR, _XBOXS_EXCLUDE, _XBOXS_EXPLICIT, price, min_console_price)
+
+
 def classify_model(title: str, price: float | None = None, min_console_price: float | None = None,
                    extra_text: str = "") -> str | None:
-    """Devuelve el modelo ('estandar', 'digital', 'pro', 'xbox_x', 'xbox_x_digital') o None
+    """Devuelve el modelo ('estandar', 'digital', 'pro', 'xbox_x', 'xbox_x_digital', 'xbox_s', 'xbox_s_1tb') o None
     si no es una consola nueva de las que vigilamos."""
     t = norm_text(title)
+    if is_xbox_series_s(title, price, min_console_price):
+        # Sin capacidad indicada se compara con el modelo más barato (512 GB)
+        return "xbox_s_1tb" if re.search(r"\b1 ?tb\b", t) else "xbox_s"
     if is_xbox_series_x(title, price, min_console_price):
         # La edición 2 TB Galaxy se compara con el PVP de la Series X normal (más barato = chollo)
         return "xbox_x_digital" if _DIGITAL.search(t) else "xbox_x"
