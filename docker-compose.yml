@@ -1,0 +1,8 @@
+services:
+  ps5-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro   # edita config.yaml sin reconstruir
+      - ./data:/data                        # state.json (avisos ya enviados)

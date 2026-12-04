@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:pepper="http://www.pepper.com/rss" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+<title>Chollometro - Nuevos</title>
+<item>
+  <category>Gaming</category>
+  <pepper:merchant name="MediaMarkt" price="599€" />
+  <title>Consola - Sony PS5 Slim Digital Edition, 825 GB SSD, Chasis E</title>
+  <description><![CDATA[<strong>599€ - MediaMarkt</strong><br /><p>Vuelve a haber stock. Vendido y enviado por MediaMarkt.</p>]]></description>
+  <link>https://www.chollometro.com/ofertas/ps5-digital-mediamarkt-1</link>
+  <pubDate>Fri, 04 Dec 2026 10:00:00 +0100</pubDate>
+  <guid>https://www.chollometro.com/ofertas/ps5-digital-mediamarkt-1</guid>
+</item>
+<item>
+  <pepper:merchant name="Amazon" price="899,99€" />
+  <title>PlayStation 5 Pro 2TB</title>
+  <description><![CDATA[<strong>899,99€ - Amazon</strong><br /><p>Por fin a PVP. Vendido por Amazon.</p>]]></description>
+  <link>https://www.chollometro.com/ofertas/ps5-pro-amazon-2</link>
+  <pubDate>Fri, 04 Dec 2026 10:05:00 +0100</pubDate>
+  <guid>https://www.chollometro.com/ofertas/ps5-pro-amazon-2</guid>
+</item>
+<item>
+  <pepper:merchant name="Fnac" price="1.299,00€" />
+  <title>Consola PlayStation 5 Pro - 2 TB</title>
+  <description><![CDATA[<strong>1.299,00€ - Fnac</strong><br /><p>Vendido por GamerShop (vendedor profesional).</p>]]></description>
+  <link>https://www.chollometro.com/ofertas/ps5-pro-fnac-3</link>
+  <pubDate>Fri, 04 Dec 2026 10:06:00 +0100</pubDate>
+  <guid>https://www.chollometro.com/ofertas/ps5-pro-fnac-3</guid>
+</item>
+<item>
+  <pepper:merchant name="Carrefour" price="649€" />
+  <title>Consola PS5 Slim Standard 1TB</title>
+  <description><![CDATA[<strong>649€ - Carrefour</strong><br /><p>Vendido por TecnoImport, enviado por Carrefour.</p>]]></description>
+  <link>https://www.chollometro.com/ofertas/ps5-carrefour-4</link>
+  <pubDate>Fri, 04 Dec 2026 10:07:00 +0100</pubDate>
+  <guid>https://www.chollometro.com/ofertas/ps5-carrefour-4</guid>
+</item>
+<item>
+  <pepper:merchant name="Amazon" price="59,99€" />
+  <title>Mando inalámbrico DualSense para PS5 - Blanco</title>
+  <description><![CDATA[<strong>59,99€ - Amazon</strong>]]></description>
+  <link>https://www.chollometro.com/ofertas/dualsense-5</link>
+  <pubDate>Fri, 04 Dec 2026 10:08:00 +0100</pubDate>
+  <guid>https://www.chollometro.com/ofertas/dualsense-5</guid>
+</item>
+<item>
+  <pepper:merchant name="Wallapop" price="400€" />
+  <title>PS5 Slim Digital</title>
+  <description><![CDATA[<strong>400€ - Wallapop</strong>]]></description>
+  <link>https://www.chollometro.com/ofertas/ps5-wallapop-6</link>
+  <pubDate>Fri, 04 Dec 2026 10:09:00 +0100</pubDate>
+  <guid>https://www.chollometro.com/ofertas/ps5-wallapop-6</guid>
+</item>
+<item>
+  <pepper:merchant name="El Corte Inglés" price="649,99€" />
+  <title>PS5 con lector + EA Sports FC 26</title>
+  <description><![CDATA[<strong>649,99€ - El Corte Inglés</strong><br /><p>Pack a precio de consola.</p>]]></description>
+  <link>https://www.chollometro.com/ofertas/ps5-eci-7</link>
+  <pubDate>Fri, 04 Dec 2026 10:10:00 +0100</pubDate>
+  <guid>https://www.chollometro.com/ofertas/ps5-eci-7</guid>
+</item>
+<item>
+  <pepper:merchant name="Amazon" price="499€" />
+  <title>PS5 Slim Digital (Reacondicionado)</title>
+  <description><![CDATA[<strong>499€ - Amazon</strong>]]></description>
+  <link>https://www.chollometro.com/ofertas/ps5-renewed-8</link>
+  <pubDate>Fri, 04 Dec 2026 10:11:00 +0100</pubDate>
+  <guid>https://www.chollometro.com/ofertas/ps5-renewed-8</guid>
+</item>
+<item>
+  <pepper:merchant name="GAME" price="899,99€" />
+  <title>PS5 Pro (antiguo)</title>
+  <description><![CDATA[<strong>899,99€ - GAME</strong>]]></description>
+  <link>https://www.chollometro.com/ofertas/ps5-old-9</link>
+  <pubDate>Mon, 30 Nov 2026 10:00:00 +0100</pubDate>
+  <guid>https://www.chollometro.com/ofertas/ps5-old-9</guid>
+</item>
+</channel>
+</rss>

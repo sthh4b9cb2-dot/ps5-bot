@@ -1,0 +1,118 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Bot de avisos PS5 · configuración
+# ─────────────────────────────────────────────────────────────────────────────
+
+# PVP oficial de Sony en España (subida del 2 de abril de 2026).
+# Si Sony cambia los precios, actualiza estas tres cifras.
+pvp:
+  estandar: 649.99   # PS5 con lector de discos
+  digital: 599.99    # PS5 Digital Edition
+  pro: 899.99        # PS5 Pro
+
+# Qué modelos quieres que te avise (quita los que no te interesen)
+modelos: [estandar, digital, pro]
+
+# Avisa si precio <= PVP + margen_euros. Con 0 nunca avisa por encima del PVP.
+margen_euros: 0
+
+# Descarta precios por debajo de este % del PVP (accesorios mal clasificados, errores, timos).
+precio_minimo_ratio: 0.5
+
+# Si no se puede confirmar quién vende (p. ej. un chollo sin "vendido por ..."):
+#   avisar  -> te avisa marcándolo con ⚠️ para que lo compruebes   (recomendado)
+#   ignorar -> solo avisa cuando está confirmado que vende la tienda
+# Los anuncios de vendedores externos (marketplace) se descartan SIEMPRE.
+vendedor_no_confirmado: avisar
+
+# Si una ficha de tienda sigue disponible, recuerda la oferta cada X horas (0 = nunca)
+renotificar_horas: 12
+
+# Cada cuántos minutos se revisa con --loop (Chollometro).
+intervalo_minutos: 5
+
+# ── Tiendas permitidas ───────────────────────────────────────────────────────
+# vendedores:  nombres que aparecen como "Vendido por ..." cuando vende la propia tienda
+# dominios:    dominio web de la tienda (para las fichas de producto)
+# chollometro: nombre exacto del comercio en Chollometro
+tiendas:
+  amazon:
+    nombre: Amazon
+    vendedores: ["Amazon", "Amazon.es", "Amazon EU"]
+    dominios: ["amazon.es"]
+    chollometro: ["Amazon"]
+    amazon_merchant_id: A1AT7YVPFBWXBL     # id del vendedor "Amazon" en Amazon.es
+  mediamarkt:
+    nombre: MediaMarkt
+    vendedores: ["MediaMarkt", "Media Markt"]
+    dominios: ["mediamarkt.es"]
+    chollometro: ["MediaMarkt"]
+  elcorteingles:
+    nombre: El Corte Inglés
+    vendedores: ["El Corte Inglés"]
+    dominios: ["elcorteingles.es"]
+    chollometro: ["El Corte Inglés"]
+  fnac:
+    nombre: Fnac
+    vendedores: ["Fnac", "Fnac.es", "Fnac España"]
+    dominios: ["fnac.es"]
+    chollometro: ["Fnac"]
+  pccomponentes:
+    nombre: PcComponentes
+    vendedores: ["PcComponentes"]
+    dominios: ["pccomponentes.com"]
+    chollometro: ["PcComponentes"]
+  carrefour:
+    nombre: Carrefour
+    vendedores: ["Carrefour", "Carrefour.es", "Centros Comerciales Carrefour"]
+    dominios: ["carrefour.es"]
+    chollometro: ["Carrefour"]
+  game:
+    nombre: GAME
+    vendedores: ["GAME", "GAME Stores Iberia"]
+    dominios: ["game.es"]
+    chollometro: ["GAME"]
+  alcampo:
+    nombre: Alcampo
+    vendedores: ["Alcampo"]
+    dominios: ["alcampo.es", "compraonline.alcampo.es"]
+    chollometro: ["Alcampo"]
+
+# ── Fuente 1: Chollometro (RSS público) ──────────────────────────────────────
+# Funciona desde cualquier sitio (también GitHub Actions). Cubre todas las tiendas.
+chollometro:
+  activo: true
+  feeds:
+    - https://www.chollometro.com/rss/nuevos
+    - https://www.chollometro.com/rss/subiendo
+  max_antiguedad_horas: 24
+
+# ── Fuente 2: fichas de producto de las tiendas ──────────────────────────────
+# Detecta reposiciones aunque nadie las publique. Algunas tiendas bloquean a los
+# servidores con protección anti-bot: el bot lo detecta, no lo intenta saltar y
+# sigue con el resto. Ejecuta `python -m ps5_bot --check` para ver cuáles responden.
+# Puedes añadir o quitar fichas; "modelo" es opcional (estandar | digital | pro).
+web:
+  activo: true
+  intervalo_minutos: 10
+  pausa_entre_peticiones_segundos: 4
+  productos:
+    # Amazon.es (solo cuenta si la caja de compra es de Amazon, no de un vendedor externo)
+    - { url: "https://www.amazon.es/dp/B0CLT54ZNZ", modelo: estandar }
+    - { url: "https://www.amazon.es/dp/B0CLTBHXWQ", modelo: digital }
+    - { url: "https://www.amazon.es/dp/B0FRYBZR91", modelo: pro }
+    # MediaMarkt
+    - { url: "https://www.mediamarkt.es/es/product/_consola-sony-ps5-slim-standard-1-tb-ssd-4k-1-mando-chasis-e-blanco-1605665.html", modelo: estandar }
+    - { url: "https://www.mediamarkt.es/es/product/_consola-sony-ps5-slim-digital-edition-825-gb-ssd-4k-1-mando-chasis-e-blanco-1605666.html", modelo: digital }
+    - { url: "https://www.mediamarkt.es/es/product/_consola-sony-ps5-pro-2025-2-tb-ssd-4k-spectral-super-resolution-pssr-1-mando-digital-sin-lector-de-discos-blanco-1607133.html", modelo: pro }
+    # Fnac
+    - { url: "https://www.fnac.es/Consola-PS5-Edicion-Digital-825-GB-Chassis-E-Videoconsola-Consola/a12291756", modelo: digital }
+    - { url: "https://www.fnac.es/Consola-PlayStation-5-Pro-2-TB-Videoconsola-Consola/a12439688", modelo: pro }
+    # PcComponentes
+    - { url: "https://www.pccomponentes.com/sony-playstation-5-slim", modelo: estandar }
+    - { url: "https://www.pccomponentes.com/sony-playstation-5-digital-slim", modelo: digital }
+    # Carrefour
+    - { url: "https://www.carrefour.es/consola-playstation-5-pro-v2-2tb/VC4A-31761813/p", modelo: pro }
+    # GAME
+    - { url: "https://www.game.es/playstation-5-modelo-pro/236300", modelo: pro }
+    # El Corte Inglés: pega aquí la URL de la ficha que quieras vigilar, p. ej.
+    # - { url: "https://www.elcorteingles.es/videojuegos/A12345678-consola-ps5-pro/", modelo: pro }
